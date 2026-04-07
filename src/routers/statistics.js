@@ -1,10 +1,10 @@
 import { Router } from 'express';
 
 import { ctrlWrapper } from '../utils/ctrlWrapper.js';
-import { getRecipesController } from '../controllers/getRecipesController.js';
+import { getStatistiController } from '../controllers/statistics.js';
 
 const router = Router();
 
-router.get('/', ctrlWrapper(getRecipesController));
+router.get('/', ctrlWrapper(getStatistiController));
 
 export default router;

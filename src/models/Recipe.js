@@ -26,12 +26,16 @@ const recipesSchema = new Schema(
       type: String,
       required: true,
     },
+    calories: {
+      type: Number,
+      required: false,
+    },
     thumb: {
       type: String,
       required: false,
     },
     time: {
-      type: String,
+      type: Number,
       required: false,
     },
     ingredients: [

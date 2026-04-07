@@ -13,6 +13,7 @@ const parseSortBy = (sortBy) => {
     'title',
     'time',
     'area' ,
+    'calories' ,
     'createdAt',
     'updatedAt',
   ];

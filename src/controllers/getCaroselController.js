@@ -3,15 +3,16 @@ import createHttpError from 'http-errors';
 
 export const getCaroselController = async (req, res, next) => {
   try {
-    const carusel = await getCarusel();
-    if (!carusel) {
-      throw createHttpError(404, 'categories not found');
+    const { finalRecepis, caruselRandom } = await getCarusel();
+    if (!finalRecepis || !caruselRandom) {
+      throw createHttpError(404, 'Recipes not found');
     }
 
     res.json({
       status: 200,
       message: `Successfully found categories!`,
-      data: carusel,
+      data: caruselRandom, 
+  finalRecepis: finalRecepis
     });
   } catch (error) {
     next(error);

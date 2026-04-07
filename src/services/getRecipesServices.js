@@ -8,6 +8,7 @@ export const searchRecipesService = async (query) => {
     ingredient,
     area,
     title,
+    time,
     page = 1,
     limit = 12,
     sortOrder = SORT_ORDER.ASC,
@@ -40,6 +41,14 @@ export const searchRecipesService = async (query) => {
     filter.area = area;
   }
 
+  if (time) {
+    if (time.includes('-')) {
+      const [min, max] = time.split('-').map(Number);
+      filter.time = { $gte: min, $lte: max };
+    } else {
+      filter.time = parseInt(time, 10);
+    }
+  }
 
   const recipes = await Recipes.find(filter)
     .sort({ [sortBy]: sortOrder })

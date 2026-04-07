@@ -5,7 +5,7 @@ export const addRecipe = async (req, res, next) => {
     const recipe = await addRecipeService({
       body: req.body,
       file: req.file,
-      userId: req.user._id,
+      userId: req?.user?._id,
     });
 
     res.status(201).json({
