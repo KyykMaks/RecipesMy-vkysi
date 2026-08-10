@@ -5,14 +5,15 @@ export const addRecipeService = async ({ body, file, userId }) => {
   const {
     title,
     description,
-    cookingTime,
+    time,
     calories,
+    area,
     category,
     ingredients,
     instructions,
   } = body;
 
-  if (!title || !cookingTime || !category || !ingredients || !instructions) {
+  if (!title || !time || !category || !ingredients || !instructions) {
     throw createHttpError(400, 'Missing required fields');
   }
 
@@ -37,8 +38,9 @@ export const addRecipeService = async ({ body, file, userId }) => {
   const newRecipe = await Recipes.create({
     title,
     description,
-    time: cookingTime,
-    area: calories,
+    time,
+    area,
+    calories,
     category,
     ingredients: ingArray,
     instructions,
