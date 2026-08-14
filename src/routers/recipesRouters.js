@@ -36,6 +36,7 @@ router.delete(
 router.patch(
   "/:recipeId",
   authentication,
+  upload.single('image'),
   ctrlWrapper(getMyUpdateRecipesController)
 );
 

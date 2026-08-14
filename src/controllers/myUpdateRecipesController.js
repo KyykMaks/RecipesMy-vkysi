@@ -15,9 +15,22 @@ export const getMyUpdateRecipesController = async (req, res) => {
     throw createHttpError(403, 'You can only edit your own recipes');
   }
 
-  const updatedRecipe = await Recipes.findByIdAndUpdate(recipeId, req.body, {
+  const updateData = {
+    ...req.body,
+  };
+
+  if(updateData.ingredients){
+    updateData.ingredients = JSON.parse(updateData.ingredients);
+  }
+
+  if (req.file) {
+    updateData.thumb = req.file.path;
+  }
+
+  
+  const updatedRecipe = await Recipes.findByIdAndUpdate(recipeId, updateData,{
     new: true,
-    runValidators: true, 
+    runValidators: true,
   });
 
   res.json({
