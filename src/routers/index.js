@@ -9,6 +9,8 @@ import userRoutes from './userRoutes.js';
 import caroselRouter from './carosel.js';
 import areaRouter from './area.js';
 import statsRouter from './statistics.js';
+import adminRoutes from './admin.js';
+
 // import addRecipeRouter from './AddRecipeRoutes.js';
 
 
@@ -24,5 +26,6 @@ router.use('/favorites', favoritesRouter);
 router.use('/recipes', recipesRouter);
 router.use('/random', caroselRouter);
 router.use('/stats', statsRouter);
+router.use('/admin', adminRoutes);
 
 export default router;
