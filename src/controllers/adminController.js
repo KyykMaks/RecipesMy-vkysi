@@ -18,6 +18,13 @@ export const updateUserRoleController = async (req, res) => {
   const { userId } = req.params;
   const { role } = req.body;
 
+  if (req.user._id.toString() === userId && role !== 'admin') {
+    return res.status(400).json({
+      status: 400,
+      message: 'You cannot delete yourself',
+      data: null,
+    });
+  }
   const user = await updateUserRoleService(userId, role);
   if (!user) {
     return res.status(404).json({
