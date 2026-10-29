@@ -6,6 +6,7 @@ import {
   updateUserRoleController,
   deleteUserController,
   deleteAnyRecipeController,
+  getAdminRecipesController,
 } from '../controllers/adminController.js';
 import { isAdmin } from '../middlewares/isAdmin.js';
 
@@ -17,8 +18,16 @@ router.get(
   isAdmin,
   ctrlWrapper(getAllUsersController),
 );
+
+router.get(
+  '/users/:userId/recipes',
+  authentication,
+  isAdmin,
+  ctrlWrapper(getAdminRecipesController),
+);
+
 router.patch(
-  '/users/:userId/role',
+  '/users/:userId',
   authentication,
   isAdmin,
   ctrlWrapper(updateUserRoleController),
@@ -37,4 +46,5 @@ router.delete(
   isAdmin,
   ctrlWrapper(deleteAnyRecipeController),
 );
+
 export default router;

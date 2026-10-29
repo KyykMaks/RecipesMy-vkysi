@@ -31,10 +31,14 @@ export const registerUser = async (payload) => {
     userId: newUser._id,
     ...newSession,
   });
+  const userData = await User.findById(newUser._id).select(
+    '-password -__v -createdAt -updatedAt',
+  );
+
   return {
-    ...newUser._doc,
     accessToken: newSession.accessToken,
     refreshToken: newSession.refreshToken,
+    user: userData,
   };
 };
 

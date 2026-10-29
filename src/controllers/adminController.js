@@ -3,10 +3,11 @@ import {
   updateUserRoleService,
   deleteUserService,
   deleteAnyRecipeService,
+  getAdminRecipesService,
 } from '../services/adminServices.js';
 
 export const getAllUsersController = async (req, res) => {
-  const users = await getAllUsersService();
+  const users = await getAllUsersService(req.query);
   res.status(200).json({
     status: 200,
     message: 'Users fetched successfully',
@@ -14,18 +15,32 @@ export const getAllUsersController = async (req, res) => {
   });
 };
 
+export const getAdminRecipesController = async (req, res) => {
+  const { userId } = req.params;
+  const recipes = await getAdminRecipesService(userId, req.query);
+  res.status(200).json({
+    status: 200,
+    message: 'Users fetched successfully',
+    data: recipes,
+  });
+};
+
 export const updateUserRoleController = async (req, res) => {
   const { userId } = req.params;
-  const { role } = req.body;
+  const { role, name } = req.body;
 
-  if (req.user._id.toString() === userId && role !== 'admin') {
+  if (req.user._id.toString() === userId && role && role !== 'admin') {
     return res.status(400).json({
       status: 400,
-      message: 'You cannot delete yourself',
+      message: 'You cannot remove your own admin role',
       data: null,
     });
   }
-  const user = await updateUserRoleService(userId, role);
+
+  const user = await updateUserRoleService(userId, {
+    ...(role !== undefined && { role }),
+    ...(name !== undefined && { name }),
+  });
   if (!user) {
     return res.status(404).json({
       status: 404,

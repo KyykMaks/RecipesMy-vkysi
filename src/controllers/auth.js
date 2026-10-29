@@ -37,7 +37,7 @@ export const loginUserController = async (req, res) => {
     message: 'Successfully logged in an user!',
     data: {
       accessToken: session.accessToken,
-      refreshUser: session.refreshToken,
+      refreshToken: session.refreshToken,
       user,
     },
   });
