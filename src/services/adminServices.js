@@ -1,6 +1,7 @@
 import { SessionCollection } from '../models/Session.js';
 import User from '../models/User.js';
 import Recipe from '../models/Recipe.js';
+import Recipes from '../models/Recipe.js';
 
 export const getAllUsersService = async (query) => {
   const { page = 1, limit = 12, search } = query;
@@ -64,11 +65,15 @@ export const updateUserRoleService = async (userId, updateData) => {
   return user;
 };
 
-export const deleteUserService = async (userId) => {
-  const user = await User.findByIdAndDelete(userId);
+export const deleteUserService = async (userId, deleteRecipes = false) => {
+  const user = await User.findById(userId);
   if (!user) {
     return null;
   }
+  if (deleteRecipes) {
+    await Recipes.deleteMany({ owner: userId });
+  }
+  await User.findByIdAndDelete(userId);
   await SessionCollection.deleteMany({ userId });
   return user;
 };

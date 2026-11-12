@@ -57,6 +57,7 @@ export const updateUserRoleController = async (req, res) => {
 
 export const deleteUserController = async (req, res) => {
   const { userId } = req.params;
+  const { deleteRecipes = false} = req.body || {};
 
   if (req.user._id.toString() === userId) {
     return res.status(400).json({
@@ -65,7 +66,16 @@ export const deleteUserController = async (req, res) => {
       data: null,
     });
   }
-  const user = await deleteUserService(userId);
+  const user = await deleteUserService(userId,deleteRecipes);
+
+  if (!user) {
+    return res.status(404).json({
+      status: 404,
+      message: "User not found",
+      data: null,
+    });
+  }
+  
   res.status(200).json({
     status: 200,
     message: 'User deleted successfully',
